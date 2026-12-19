@@ -34,3 +34,16 @@ Current limitations to address in the next iteration
 - Move public product reads to a server-side query if you want draft/hidden inventory workflows.
 
 This package deliberately does not include a hardcoded admin password.
+
+
+ADMIN LOGIN DETAILS (prepared)
+- Username shown on the login screen: lang
+- Supabase Auth email used behind the scenes: kl4476327@gmail.com
+- Password: YOU create this yourself in Supabase Authentication.
+- The username/email are placed in config.js. This does not create the Supabase user automatically.
+
+After creating the Supabase Auth user:
+1. Copy its Auth user UUID.
+2. Run: insert into public.store_admins (user_id) values ('PASTE-UUID-HERE');
+3. Set SUPABASE_URL and SUPABASE_ANON_KEY in config.js.
+4. Do not put any password or service_role key in config.js.
