@@ -8,9 +8,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="sparkle-rain" aria-hidden="true"></div>
 <header class="site-header">
   <div class="nav wrap">
-    <a class="brand" href="#"><span class="brand-mark">JN</span><span>JN <b>STORE</b><small>GAME ACCOUNT SHOP</small></span></a>
+    <a class="brand" href="#"><span class="brand-mark"><img id="brandLogo" class="hidden" alt="JN STORE logo"><b>JN</b></span><span>JN <b>STORE</b><small>GAME ACCOUNT SHOP</small></span></a>
     <div class="nav-actions">
       <button id="langToggle" class="lang-btn" type="button">EN / ខ្មែរ</button>
       <button id="adminOpen" class="admin-open" type="button" data-i18n="adminLogin">Admin Login</button>
@@ -22,6 +23,7 @@
 <main>
   <section class="hero wrap">
     <div class="hero-copy">
+      <div class="hero-emojis" aria-hidden="true"><span>🎮</span><span>✨</span><span>🚀</span></div>
       <span class="eyebrow" data-i18n="eyebrow">WELCOME TO JN STORE</span>
       <h1 data-i18n="heroTitle">គណនីហ្គេមដែលអ្នកកំពុងស្វែងរក</h1>
       <p data-i18n="heroText">ជ្រើសរើសហ្គេម និងស្វែងរកគណនីដែលសាកសមនឹងអ្នក។</p>
@@ -41,6 +43,7 @@
 
   <section class="wrap account-section" id="accountSection">
     <div class="section-heading"><div><span class="eyebrow">ACCOUNT MARKET</span><h2 id="accountHeading" data-i18n="allAccounts">គណនីទាំងអស់</h2></div><span class="section-note" id="accountCount"></span></div>
+    <div class="order-notice" id="orderNotice" aria-live="polite"></div>
     <div class="account-grid" id="accountGrid"></div>
   </section>
 </main>
@@ -100,6 +103,9 @@
         <h3 data-i18n="gameStatusText">កំណត់ស្ថានភាពហ្គេម</h3>
         <label><span data-i18n="selectGame">ជ្រើសរើសហ្គេម</span><select id="statusGame"></select></label>
         <label><span data-i18n="overlayText">អក្សរនៅកណ្ដាលរូប (ខ្មែរ)</span><input id="statusText" value="មិនទាន់មានគណនី"></label>
+        <label><span data-i18n="imageUrl">Game Image URL</span><input id="statusImageUrl" type="url" placeholder="https://..."></label>
+        <label><span data-i18n="uploadImage">Upload Game Image</span><input id="statusImageFile" type="file" accept="image/*"></label>
+        <div class="image-preview" id="statusImagePreview">Game image preview</div>
         <label class="check-label"><input id="statusActive" type="checkbox"> <span data-i18n="gameEnabled">បើកហ្គេម (អាចចុចបាន)</span></label>
         <button class="primary-btn" type="submit" data-i18n="saveStatus">រក្សាទុកស្ថានភាព</button>
       </form>
