@@ -15,7 +15,7 @@ JN STORE — PREMIUM UPDATE
 - Sparkle/light particles ធ្លាក់ពីលើចុះក្រោម; បិទដោយស្វ័យប្រវត្តិ ប្រសិនបើឧបករណ៍កំណត់ Reduce Motion.
 - ប៊ូតុងទិញលើគណនីនីមួយៗ។
 - បង្កើតលេខ Order តាម Supabase database ដោយលេខរៀងស្វ័យប្រវត្តិ ហើយបង្កើតសារទៅ Telegram @rbeab_serj។
-- Admin > Games អាចប្ដូរ URL រូបភាពហ្គេម ឬ Upload រូបថ្មីសម្រាប់ Roblox, Free Fire, Mobile Legends។
+- Admin > Games អាច Upload រូបភាពថ្មីពីទូរស័ព្ទ ឬកុំព្យូទ័រសម្រាប់ Roblox, Free Fire និង Mobile Legends។
 - Admin > Global Images នៅតែគ្រប់គ្រង Banner និង Logo។
 
 ការកំណត់ Order (ត្រូវធ្វើម្តង):
