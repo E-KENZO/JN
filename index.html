@@ -14,11 +14,25 @@
     <a class="brand" href="#"><span class="brand-mark"><img id="brandLogo" class="hidden" alt="JN STORE logo"><b>JN</b></span><span>JN <b>STORE</b><small>GAME ACCOUNT SHOP</small></span></a>
     <div class="nav-actions">
       <button id="langToggle" class="lang-btn" type="button">EN / ខ្មែរ</button>
-      <button id="adminOpen" class="admin-open" type="button" data-i18n="adminLogin">Admin Login</button>
-      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="site-menu" id="siteMenu" aria-hidden="true">
+  <div class="site-menu-head"><div><span class="eyebrow">JN STORE</span><h2 data-i18n="menuTitle">ម៉ឺនុយ</h2></div><button id="menuClose" class="menu-close" type="button" aria-label="Close menu">×</button></div>
+  <nav class="menu-links" aria-label="Main menu">
+    <button class="menu-link" type="button" data-menu-action="games"><span>🎮</span><span data-i18n="menuGames">ហ្គេមទាំងអស់</span><b>›</b></button>
+    <button class="menu-link" type="button" data-menu-action="orders"><span>🛒</span><span data-i18n="menuOrders">ការបញ្ជាទិញ</span><b>›</b></button>
+    <button class="menu-link settings-toggle" id="settingsToggle" type="button" aria-expanded="false"><span>⚙️</span><span data-i18n="menuSettings">ការកំណត់</span><b class="chevron">⌄</b></button>
+    <div class="settings-submenu" id="settingsSubmenu" hidden>
+      <button class="menu-sublink" type="button" data-menu-action="admin">🔐 <span data-i18n="menuAdmin">ចូល Admin</span></button>
+      <a class="menu-sublink" href="https://t.me/rbeab_serj" target="_blank" rel="noopener">💬 <span data-i18n="menuSupport">Support</span></a>
+      <button class="menu-sublink" type="button" data-menu-action="home">🏠 <span data-i18n="menuHome">ទៅទំព័រដើម</span></button>
+    </div>
+  </nav>
+  <div class="menu-footer">JN STORE · GAME ACCOUNT SHOP</div>
+</aside>
 
 <main>
   <section class="hero wrap">
@@ -36,7 +50,7 @@
     </div>
   </section>
 
-  <section class="wrap game-section">
+  <section class="wrap game-section" id="gameSection">
     <div class="section-heading"><div><span class="eyebrow" data-i18n="chooseGame">CHOOSE YOUR GAME</span><h2 data-i18n="gameTitle">ជ្រើសរើសហ្គេម</h2></div><span class="section-note" data-i18n="gameNote">ចុចលើហ្គេមដើម្បីមើលគណនី</span></div>
     <div class="game-grid" id="gameGrid"></div>
   </section>
