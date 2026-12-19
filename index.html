@@ -1,70 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="km">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JN STORE — Game Status Demo</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:#18304f;font-family:system-ui,"Noto Sans Khmer",sans-serif}
-header{background:linear-gradient(120deg,#1677d2,#55b4f2);color:white;padding:18px 20px;box-shadow:0 4px 16px #1b5e9b25}
-nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
-.wrap{max-width:1000px;margin:30px auto;padding:0 18px}
-h1{font-size:25px;margin:0 0 8px}.sub{color:#60758f;margin:0 0 24px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:white;border:1px solid #dce9f7;border-radius:18px;overflow:hidden;box-shadow:0 7px 22px #27547b12}
-.game-image{position:relative;aspect-ratio:1/1;background:#dce8f5;overflow:hidden}
-.game-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s}
-.card-info{padding:14px 15px}.card-info h2{font-size:17px;margin:0 0 5px}.card-info p{font-size:13px;color:#71849a;margin:0}
-.status{display:inline-block;margin-top:10px;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:800;background:#e4f8ef;color:#087c50}
-.card.disabled .game-image img{filter:grayscale(1);opacity:.48}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;background:#17283b35;pointer-events:none}
-.overlay span{color:white;font-weight:900;font-size:clamp(17px,3vw,23px);text-shadow:0 2px 8px #000,0 1px 2px #000;line-height:1.5}
-.card.disabled{cursor:not-allowed}
-.card.enabled{cursor:pointer;transition:.2s}.card.enabled:hover{transform:translateY(-4px);box-shadow:0 12px 28px #27547b25}
-.admin{margin-top:32px;background:white;border:1px solid #dce9f7;border-radius:18px;padding:18px}
-.admin h2{margin:0 0 12px;font-size:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #edf2f8}
-.row label{font-weight:700}.row small{display:block;color:#71849a;font-weight:400;margin-top:3px}
-button{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;background:#1677d2;color:white}
-button.off{background:#e8edf4;color:#45566b}
-.note{font-size:12px;color:#73859a;line-height:1.7;margin-top:12px}
-@media(max-width:480px){.wrap{margin:22px auto}.brand{font-size:19px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1683d8">
+  <title>JN STORE | Game Account Shop</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><nav><div class="brand">JN STORE</div><div>KH 🇰🇭</div></nav></header>
-<main class="wrap">
-<h1>ជ្រើសរើសហ្គេម</h1>
-<p class="sub">ហ្គេមដែលបិទនឹងមានរូបភាពពណ៌ប្រផេះ និងអក្សរខ្មែរនៅចំកណ្ដាលរូបភាព។ វាមិនអាចចុចបានទេ។</p>
-<section class="grid" id="games"></section>
-<section class="admin">
-<h2>Admin Demo — បើក / បិទហ្គេម</h2>
-<div id="controls"></div>
-<p class="note">នេះជាគំរូសាកល្បងនៅក្នុង Browser ប៉ុណ្ណោះ។ ការកំណត់បច្ចុប្បន្នរក្សាទុកក្នុង Browser នេះ។ សម្រាប់ Website ពិត ត្រូវភ្ជាប់ Admin Login, Database និង Storage ខាង Server។</p>
-</section>
+<header class="site-header">
+  <div class="nav wrap">
+    <a class="brand" href="#"><span class="brand-mark">JN</span><span>JN <b>STORE</b><small>GAME ACCOUNT SHOP</small></span></a>
+    <div class="nav-actions">
+      <button id="langToggle" class="lang-btn" type="button">EN / ខ្មែរ</button>
+      <button id="adminOpen" class="admin-open" type="button" data-i18n="adminLogin">Admin Login</button>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="eyebrow">WELCOME TO JN STORE</span>
+      <h1 data-i18n="heroTitle">គណនីហ្គេមដែលអ្នកកំពុងស្វែងរក</h1>
+      <p data-i18n="heroText">ជ្រើសរើសហ្គេម និងស្វែងរកគណនីដែលសាកសមនឹងអ្នក។</p>
+    </div>
+    <div class="hero-banner" id="heroBanner">
+      <img id="bannerImage" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85" alt="JN Store banner">
+      <div class="banner-shade"></div>
+      <div class="banner-caption"><span>JN STORE</span><strong data-i18n="bannerCaption">GAME ACCOUNT MARKET</strong></div>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+  </section>
+
+  <section class="wrap game-section">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="chooseGame">CHOOSE YOUR GAME</span><h2 data-i18n="gameTitle">ជ្រើសរើសហ្គេម</h2></div><span class="section-note" data-i18n="gameNote">ចុចលើហ្គេមដើម្បីមើលគណនី</span></div>
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <section class="wrap account-section" id="accountSection">
+    <div class="section-heading"><div><span class="eyebrow">ACCOUNT MARKET</span><h2 id="accountHeading" data-i18n="allAccounts">គណនីទាំងអស់</h2></div><span class="section-note" id="accountCount"></span></div>
+    <div class="account-grid" id="accountGrid"></div>
+  </section>
 </main>
-<script>
-const games=[
- {id:1,name:"Roblox",img:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80",active:true,message:"មិនទាន់មានគណនី"},
- {id:2,name:"Free Fire",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",active:false,message:"មិនទាន់មានគណនី"},
- {id:3,name:"PUBG Mobile",img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80",active:true,message:"មិនទាន់មានគណនី"}
-];
-function render(){
- document.getElementById("games").innerHTML=games.map(g=>`
- <article class="card ${g.active?'enabled':'disabled'}" ${g.active?`onclick="alert('បើកទំព័រ ${g.name} ក្នុងគំរូ')"`:''} aria-disabled="${!g.active}">
-  <div class="game-image"><img src="${g.img}" alt="${g.name}">
-   ${g.active?'':`<div class="overlay"><span>${g.message}</span></div>`}
+
+<footer><div class="wrap footer-inner"><strong>JN STORE</strong><span data-i18n="footerText">© JN STORE. All rights reserved.</span></div></footer>
+
+<!-- Admin login -->
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-card login-card">
+    <button class="modal-close" data-close="loginModal">×</button>
+    <span class="eyebrow">JN STORE</span><h2 data-i18n="adminLogin">Admin Login</h2>
+    <form id="loginForm">
+      <label><span data-i18n="email">Email</span><input id="adminEmail" type="email" required placeholder="admin@example.com"></label>
+      <label><span data-i18n="password">Password</span><input id="adminPassword" type="password" required placeholder="••••••••"></label>
+      <button class="primary-btn full" type="submit" data-i18n="login">ចូលប្រើ</button>
+      <p class="form-message" id="loginMessage"></p>
+    </form>
+    <p class="tiny-note" data-i18n="loginNote">Admin account ត្រូវបង្កើតក្នុង Supabase Authentication មុនពេលប្រើ។</p>
   </div>
-  <div class="card-info"><h2>${g.name}</h2><p>គណនីហ្គេម</p>
-   <span class="status">${g.active?'អាចចូលមើលបាន':'បានបិទ'}</span>
+</div>
+
+<!-- Admin dashboard -->
+<div class="modal admin-modal" id="adminModal" aria-hidden="true">
+  <div class="modal-card dashboard">
+    <div class="dash-top"><div><span class="eyebrow">JN STORE CONTROL PANEL</span><h2 data-i18n="dashboard">Admin Dashboard</h2></div><button class="modal-close static" data-close="adminModal">×</button></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="products" data-i18n="tabProducts">គណនី</button>
+      <button class="tab" data-tab="games" data-i18n="tabGames">ហ្គេម</button>
+      <button class="tab" data-tab="images" data-i18n="tabImages">រូបភាពទូទៅ</button>
+      <button class="tab" data-tab="settings" data-i18n="tabSettings">ការកំណត់</button>
+    </div>
+
+    <section class="tab-panel active" id="panel-products">
+      <div class="panel-heading"><div><h3 data-i18n="manageAccounts">គ្រប់គ្រងគណនី</h3><p data-i18n="manageAccountsSub">បន្ថែម កែប្រែ ឬលុបគណនីដែលដាក់លក់។</p></div><button class="primary-btn" id="addProduct" data-i18n="addAccount">+ បន្ថែមគណនី</button></div>
+      <div id="productAdminList" class="admin-list"></div>
+      <form id="productForm" class="editor-form hidden">
+        <h3 id="productFormTitle" data-i18n="newAccount">បន្ថែមគណនីថ្មី</h3><input type="hidden" id="productId">
+        <div class="form-grid">
+          <label>Game<select id="productGame"></select></label>
+          <label><span data-i18n="price">តម្លៃ</span><input id="productPrice" placeholder="$10"></label>
+          <label><span data-i18n="titleKh">ចំណងជើង (ខ្មែរ)</span><input id="productTitleKh" required></label>
+          <label><span data-i18n="titleEn">Title (English)</span><input id="productTitleEn" required></label>
+          <label><span data-i18n="descKh">ការពិពណ៌នា (ខ្មែរ)</span><textarea id="productDescKh"></textarea></label>
+          <label><span data-i18n="descEn">Description (English)</span><textarea id="productDescEn"></textarea></label>
+          <label class="wide"><span data-i18n="imageUrl">Image URL</span><input id="productImageUrl" type="url" placeholder="https://..."></label>
+          <label class="wide"><span data-i18n="uploadImage">Upload Image</span><input id="productImageFile" type="file" accept="image/*"></label>
+        </div>
+        <div class="image-preview" id="productPreview">Image preview</div>
+        <div class="form-actions"><button class="primary-btn" type="submit" data-i18n="save">រក្សាទុក</button><button class="ghost-btn" type="button" id="cancelProduct" data-i18n="cancel">បោះបង់</button></div>
+      </form>
+    </section>
+
+    <section class="tab-panel" id="panel-games">
+      <div class="panel-heading"><div><h3 data-i18n="manageGames">គ្រប់គ្រងហ្គេម</h3><p data-i18n="manageGamesSub">បិទហ្គេមដើម្បីបង្ហាញរូបប្រផេះ និងអក្សរខ្មែរនៅកណ្ដាល។</p></div></div>
+      <div id="gameAdminList" class="admin-list"></div>
+      <form id="gameForm" class="editor-form">
+        <h3 data-i18n="gameStatusText">កំណត់ស្ថានភាពហ្គេម</h3>
+        <label><span data-i18n="selectGame">ជ្រើសរើសហ្គេម</span><select id="statusGame"></select></label>
+        <label><span data-i18n="overlayText">អក្សរនៅកណ្ដាលរូប (ខ្មែរ)</span><input id="statusText" value="មិនទាន់មានគណនី"></label>
+        <label class="check-label"><input id="statusActive" type="checkbox"> <span data-i18n="gameEnabled">បើកហ្គេម (អាចចុចបាន)</span></label>
+        <button class="primary-btn" type="submit" data-i18n="saveStatus">រក្សាទុកស្ថានភាព</button>
+      </form>
+    </section>
+
+    <section class="tab-panel" id="panel-images">
+      <div class="panel-heading"><div><h3 data-i18n="imageManager">Image Manager</h3><p data-i18n="imageManagerSub">កែរូបភាពតាមទីតាំងដែលគាំទ្រនៅក្នុង Website។</p></div></div>
+      <div id="imageManagerList" class="admin-list"></div>
+      <form id="imageForm" class="editor-form">
+        <h3 data-i18n="editImage">កែរូបភាព</h3>
+        <label><span data-i18n="imageSlot">ទីតាំងរូបភាព</span><select id="imageSlot"><option value="banner">Banner</option><option value="logo">Logo</option></select></label>
+        <label><span data-i18n="imageUrl">Image URL</span><input id="managedImageUrl" type="url" placeholder="https://..."></label>
+        <label><span data-i18n="uploadImage">Upload Image</span><input id="managedImageFile" type="file" accept="image/*"></label>
+        <div class="image-preview" id="managedPreview">Image preview</div>
+        <button class="primary-btn" type="submit" data-i18n="saveImage">រក្សាទុករូបភាព</button>
+      </form>
+    </section>
+
+    <section class="tab-panel" id="panel-settings">
+      <h3 data-i18n="settingsTitle">ការកំណត់ Website</h3>
+      <p class="section-note" data-i18n="settingsNote">ភាសាខ្មែរ និង English អាចប្ដូរបានពីប៊ូតុងនៅ Header។</p>
+      <div class="settings-row"><span data-i18n="backendStatus">Backend status</span><b id="backendStatus">Demo mode</b></div>
+      <div class="settings-row"><span data-i18n="adminAccount">Admin account</span><b id="adminStatus">Not signed in</b></div>
+      <button class="danger-btn" id="logoutBtn" data-i18n="logout">ចាកចេញពី Admin</button>
+    </section>
   </div>
- </article>`).join('');
- document.getElementById("controls").innerHTML=games.map(g=>`
- <div class="row"><div><label>${g.name}</label><small>${g.active?'កំពុងបើក':'កំពុងបិទ'} · អក្សរកណ្ដាល៖ ${g.message}</small></div>
- <button class="${g.active?'off':''}" onclick="toggleGame(${g.id})">${g.active?'បិទហ្គេម':'បើកហ្គេម'}</button></div>`).join('');
-}
-function toggleGame(id){const g=games.find(x=>x.id===id);g.active=!g.active;render()}
-render();
-</script>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

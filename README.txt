@@ -1,14 +1,36 @@
-JN STORE — Disabled Game Card Demo
+JN STORE — Full Starter Package
+================================
 
-របៀបមើល៖
-1. Extract ZIP
-2. បើក index.html ក្នុង Browser (Chrome)
-3. នៅផ្នែក Admin Demo ចុច បិទហ្គេម / បើកហ្គេម ដើម្បីមើលការផ្លាស់ប្ដូរ។
+Included
+- Responsive storefront based on the supplied blue/white gaming-store reference.
+- Khmer / English language toggle.
+- Game tiles: Roblox, Free Fire, Mobile Legends (PUBG removed).
+- Disabled game appearance: grayscale image + Khmer text centered over the image; disabled tiles cannot be clicked.
+- Admin login UI using Supabase Auth.
+- Admin sections: accounts, game status, global image manager, settings.
+- Account editor supports image URL and image upload.
+- Supabase-ready database schema and storage bucket instructions.
 
-អ្វីដែលគំរូបង្ហាញ៖
-- ហ្គេមដែលបិទ៖ រូបភាពពណ៌ប្រផេះ និងអក្សរខ្មែរនៅចំកណ្ដាលរូបភាព។
-- ហ្គេមដែលបិទមិនអាចចុចបាន។
-- អាចបើក/បិទពីផ្នែក Admin Demo។
+IMPORTANT
+This is a complete starter codebase, but it is NOT production-connected until you configure Supabase.
+Do not publish with admin access unconfigured. Demo data and language selection use browser local storage until Supabase is configured.
 
-ចំណាំ៖ នេះជាគំរូ Frontend សាកល្បង មិនទាន់មាន Login សុវត្ថិភាព,
-Database ឬ Cloud Storage ពិតប្រាកដទេ។
+Setup
+1. Create a Supabase project.
+2. Open SQL Editor and run supabase/schema.sql.
+3. In Storage, create a PUBLIC bucket named: jn-store-images.
+4. In Authentication, create the admin email/password user.
+5. Copy that user's UUID. Insert it into the admin allowlist:
+   insert into public.store_admins (user_id) values ('YOUR-AUTH-USER-UUID');
+6. In Project Settings -> API, copy Project URL and anon/public key into config.js.
+7. Configure Storage policies so only store_admins can upload/update/delete objects in jn-store-images.
+8. Deploy the folder to your hosting provider (Render static site, Netlify, or GitHub Pages).
+
+Current limitations to address in the next iteration
+- Add strict storage policies and admin-only checks for all writes.
+- Add multiple banner slides and editable ordering.
+- Add account detail page / checkout flow only if requested.
+- Seed the initial three games into Supabase after setup.
+- Move public product reads to a server-side query if you want draft/hidden inventory workflows.
+
+This package deliberately does not include a hardcoded admin password.
