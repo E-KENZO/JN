@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JN STORE — Game Status Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f8ff;color:#18304f;font-family:system-ui,"Noto Sans Khmer",sans-serif}
+header{background:linear-gradient(120deg,#1677d2,#55b4f2);color:white;padding:18px 20px;box-shadow:0 4px 16px #1b5e9b25}
+nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:23px;font-weight:900;letter-spacing:.5px}
+.wrap{max-width:1000px;margin:30px auto;padding:0 18px}
+h1{font-size:25px;margin:0 0 8px}.sub{color:#60758f;margin:0 0 24px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;border:1px solid #dce9f7;border-radius:18px;overflow:hidden;box-shadow:0 7px 22px #27547b12}
+.game-image{position:relative;aspect-ratio:1/1;background:#dce8f5;overflow:hidden}
+.game-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s}
+.card-info{padding:14px 15px}.card-info h2{font-size:17px;margin:0 0 5px}.card-info p{font-size:13px;color:#71849a;margin:0}
+.status{display:inline-block;margin-top:10px;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:800;background:#e4f8ef;color:#087c50}
+.card.disabled .game-image img{filter:grayscale(1);opacity:.48}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;background:#17283b35;pointer-events:none}
+.overlay span{color:white;font-weight:900;font-size:clamp(17px,3vw,23px);text-shadow:0 2px 8px #000,0 1px 2px #000;line-height:1.5}
+.card.disabled{cursor:not-allowed}
+.card.enabled{cursor:pointer;transition:.2s}.card.enabled:hover{transform:translateY(-4px);box-shadow:0 12px 28px #27547b25}
+.admin{margin-top:32px;background:white;border:1px solid #dce9f7;border-radius:18px;padding:18px}
+.admin h2{margin:0 0 12px;font-size:19px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #edf2f8}
+.row label{font-weight:700}.row small{display:block;color:#71849a;font-weight:400;margin-top:3px}
+button{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;background:#1677d2;color:white}
+button.off{background:#e8edf4;color:#45566b}
+.note{font-size:12px;color:#73859a;line-height:1.7;margin-top:12px}
+@media(max-width:480px){.wrap{margin:22px auto}.brand{font-size:19px}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">JN STORE</div><div>KH 🇰🇭</div></nav></header>
+<main class="wrap">
+<h1>ជ្រើសរើសហ្គេម</h1>
+<p class="sub">ហ្គេមដែលបិទនឹងមានរូបភាពពណ៌ប្រផេះ និងអក្សរខ្មែរនៅចំកណ្ដាលរូបភាព។ វាមិនអាចចុចបានទេ។</p>
+<section class="grid" id="games"></section>
+<section class="admin">
+<h2>Admin Demo — បើក / បិទហ្គេម</h2>
+<div id="controls"></div>
+<p class="note">នេះជាគំរូសាកល្បងនៅក្នុង Browser ប៉ុណ្ណោះ។ ការកំណត់បច្ចុប្បន្នរក្សាទុកក្នុង Browser នេះ។ សម្រាប់ Website ពិត ត្រូវភ្ជាប់ Admin Login, Database និង Storage ខាង Server។</p>
+</section>
+</main>
+<script>
+const games=[
+ {id:1,name:"Roblox",img:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80",active:true,message:"មិនទាន់មានគណនី"},
+ {id:2,name:"Free Fire",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",active:false,message:"មិនទាន់មានគណនី"},
+ {id:3,name:"PUBG Mobile",img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80",active:true,message:"មិនទាន់មានគណនី"}
+];
+function render(){
+ document.getElementById("games").innerHTML=games.map(g=>`
+ <article class="card ${g.active?'enabled':'disabled'}" ${g.active?`onclick="alert('បើកទំព័រ ${g.name} ក្នុងគំរូ')"`:''} aria-disabled="${!g.active}">
+  <div class="game-image"><img src="${g.img}" alt="${g.name}">
+   ${g.active?'':`<div class="overlay"><span>${g.message}</span></div>`}
+  </div>
+  <div class="card-info"><h2>${g.name}</h2><p>គណនីហ្គេម</p>
+   <span class="status">${g.active?'អាចចូលមើលបាន':'បានបិទ'}</span>
+  </div>
+ </article>`).join('');
+ document.getElementById("controls").innerHTML=games.map(g=>`
+ <div class="row"><div><label>${g.name}</label><small>${g.active?'កំពុងបើក':'កំពុងបិទ'} · អក្សរកណ្ដាល៖ ${g.message}</small></div>
+ <button class="${g.active?'off':''}" onclick="toggleGame(${g.id})">${g.active?'បិទហ្គេម':'បើកហ្គេម'}</button></div>`).join('');
+}
+function toggleGame(id){const g=games.find(x=>x.id===id);g.active=!g.active;render()}
+render();
+</script>
+</body>
+</html>
