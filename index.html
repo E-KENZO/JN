@@ -1,342 +1,695 @@
 <!DOCTYPE html>
 <html lang="km">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>JN STORE</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JN STORE | Premium Game Accounts</title>
 
 <link rel="stylesheet" href="styles.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
 </head>
+
 
 <body>
 
+
+<!-- Floating Particles -->
 <div id="particles"></div>
 
-<!-- Overlay -->
-
-<div id="overlay"></div>
 
 <!-- HEADER -->
 
 <header class="header">
 
+
 <div class="logo">
 
-<img id="logo"
-src="https://placehold.co/120x120/png">
+<img src="assets/logo.png" alt="JN STORE">
 
 <span>JN STORE</span>
 
 </div>
 
-<div class="headerButtons">
 
-<button id="searchButton">
+<!-- Search -->
 
-<i class="fa-solid fa-magnifying-glass"></i>
+<div class="searchSection">
 
-</button>
-
-<button id="menuButton">
-
-<i class="fa-solid fa-bars"></i>
-
-</button>
+<input 
+class="inputPremium"
+type="search"
+placeholder="Search Account..."
+>
 
 </div>
 
+
+<!-- Menu Button -->
+
+<button 
+class="btnPremium"
+id="menuBtn">
+
+☰
+
+</button>
+
+
 </header>
 
-<!-- SEARCH -->
 
-<section class="searchSection">
-
-<input
-type="text"
-placeholder="Search Account...">
-
-</section>
 
 <!-- RIGHT MENU -->
 
 <div id="rightMenu">
 
-<div class="menuTop">
 
-<img id="menuLogo"
-src="https://placehold.co/120x120">
+<div class="menuHeader">
 
-<h2>JN STORE</h2>
-
-</div>
-
-<div class="menuList">
-
-<a href="#" id="loginBtn">
-
-<i class="fa-solid fa-right-to-bracket"></i>
-
-<span>Login</span>
-
-</a>
-
-<a href="#" id="adminPanelBtn">
-
-<i class="fa-solid fa-user-shield"></i>
-
-<span>Admin Panel</span>
-
-</a>
-
-<a href="#">
-
-<i class="fa-solid fa-gear"></i>
-
-<span>Settings</span>
-
-</a>
-
-<a href="#">
-
-<i class="fa-brands fa-telegram"></i>
-
-<span>Support</span>
-
-</a>
-
-<a href="#">
-
-<i class="fa-solid fa-house"></i>
-
-<span>Home</span>
-
-</a>
-
-</div>
+<h3>JN STORE</h3>
 
 <button id="closeMenu">
-
-Close
-
+✕
 </button>
 
 </div>
 
-<!-- BANNER -->
 
-<section class="banner">
 
-<div class="slider">
+<a href="#">
+🎮 All Games
+</a>
 
-<div class="slide active">
 
-<img
-id="banner1"
-src="https://placehold.co/1200x500">
+<a href="#">
+📦 Orders
+</a>
+
+
+<a href="#">
+⚙️ Settings
+</a>
+
+
+
+<div class="menuBottom">
+
+
+<a href="#">
+🔐 Login
+</a>
+
+
+<a href="#">
+🛠 Admin Panel
+</a>
+
+
+<a href="#">
+💬 Support
+</a>
+
 
 </div>
 
-<div class="slide">
-
-<img
-id="banner2"
-src="https://placehold.co/1200x500">
 
 </div>
 
-<div class="slide">
 
-<img
-id="banner3"
-src="https://placehold.co/1200x500">
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+
+
+<!-- Banner -->
+
+<section class="bannerSection">
+
+<div class="bannerBox shine">
+
+<img 
+id="mainBanner"
+src="assets/banner.png"
+alt="JN STORE Banner"
+>
 
 </div>
 
-</div>
 
 </section>
 
-<!-- FLASH SALE -->
 
-<section class="flashSale">
+
+<!-- Section Title -->
+
+<section class="sectionTitle">
+
+<h2>
+🔥 Flash Sale
+</h2>
+
+
+</section>
+<!-- =========================
+FLASH SALE CARDS
+========================= -->
+
+<div class="flashGrid">
+
+
+<div class="saleCard lift shine">
+
+
+<div class="badge sale">
+SALE
+</div>
+
+
+<img 
+src="assets/games/roblox.jpg"
+class="saleImage"
+alt="Roblox">
+
+
+<h3>
+Roblox Account
+</h3>
+
+
+<p class="price">
+$25
+<span>
+$40
+</span>
+</p>
+
+
+<button class="buyBtn ripple">
+🛒 Buy Now
+</button>
+
+
+</div>
+
+
+
+
+<div class="saleCard lift shine">
+
+
+<div class="badge hot">
+HOT
+</div>
+
+
+<img 
+src="assets/games/freefire.jpg"
+class="saleImage"
+alt="Free Fire">
+
+
+<h3>
+Free Fire Account
+</h3>
+
+
+<p class="price">
+$18
+<span>
+$30
+</span>
+</p>
+
+
+<button class="buyBtn ripple">
+🛒 Buy Now
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="saleCard lift shine">
+
+
+<div class="badge new">
+NEW
+</div>
+
+
+<img 
+src="assets/games/mobilelegends.jpg"
+class="saleImage"
+alt="Mobile Legends">
+
+
+<h3>
+Mobile Legends
+</h3>
+
+
+<p class="price">
+$35
+<span>
+$50
+</span>
+</p>
+
+
+<button class="buyBtn ripple">
+🛒 Buy Now
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+POPULAR GAMES
+========================= -->
+
+
+<section class="popularGames">
+
 
 <div class="sectionTitle">
 
 <h2>
-
-🔥 Flash Sale
-
+🎮 Popular Games
 </h2>
 
-<a href="#">
-
-See All
-
-</a>
-
 </div>
 
-<div class="flashGrid">
-  <!-- FLASH SALE CARDS -->
 
-<div class="saleCard">
-
-<div class="discount">
--50%
-</div>
-
-<img
-src="https://placehold.co/400x400"
-class="saleImage">
-
-<h3>Roblox Account</h3>
-
-<p class="price">
-
-$15
-
-<span>
-
-$30
-
-</span>
-
-</p>
-
-<button class="buyBtn">
-
-Buy Now
-
-</button>
-
-</div>
-
-<div class="saleCard">
-
-<div class="discount">
--35%
-</div>
-
-<img
-src="https://placehold.co/400x400"
-class="saleImage">
-
-<h3>Free Fire Account</h3>
-
-<p class="price">
-
-$20
-
-<span>
-
-$32
-
-</span>
-
-</p>
-
-<button class="buyBtn">
-
-Buy Now
-
-</button>
-
-</div>
-
-<div class="saleCard">
-
-<div class="discount">
--40%
-</div>
-
-<img
-src="https://placehold.co/400x400"
-class="saleImage">
-
-<h3>Mobile Legends</h3>
-
-<p class="price">
-
-$18
-
-<span>
-
-$30
-
-</span>
-
-</p>
-
-<button class="buyBtn">
-
-Buy Now
-
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- POPULAR GAMES -->
-
-<section class="popularGames">
-
-<div class="sectionTitle">
-
-<h2>🎮 Popular Games</h2>
-
-<a href="#">See All</a>
-
-</div>
 
 <div class="gamesGrid">
 
-<div class="gameCard">
 
-<img
-id="robloxGame"
-src="https://placehold.co/600x600">
 
-<h3>Roblox</h3>
+<div class="gameCard zoom">
 
-</div>
 
-<div class="gameCard">
+<img 
+src="assets/games/roblox.jpg"
+alt="Roblox">
 
-<img
-id="freefireGame"
-src="https://placehold.co/600x600">
 
-<h3>Free Fire</h3>
+<h3>
+Roblox
+</h3>
+
 
 </div>
 
-<div class="gameCard">
 
-<img
-id="mlGame"
-src="https://placehold.co/600x600">
 
-<h3>Mobile Legends</h3>
+
+<div class="gameCard zoom">
+
+
+<img 
+src="assets/games/freefire.jpg"
+alt="Free Fire">
+
+
+<h3>
+Free Fire
+</h3>
+
 
 </div>
 
+
+
+
+<div class="gameCard zoom">
+
+
+<img 
+src="assets/games/mobilelegends.jpg"
+alt="Mobile Legends">
+
+
+<h3>
+Mobile Legends
+</h3>
+
+
 </div>
+
+
+
+</div>
+
 
 </section>
 
-<!-- Featured Accounts នឹងបន្តនៅ Part 2 -->
+
+
+
+
+<!-- =========================
+FEATURED ACCOUNTS
+========================= -->
+
+
+<section class="featuredSection">
+
+
+<div class="sectionTitle">
+
+<h2>
+⭐ Featured Accounts
+</h2>
+
+</div>
+
+
+
+<div class="accountGrid">
+
+
+
+<div class="accountCard lift">
+
+
+<div class="status online">
+Available
+</div>
+
+
+<img 
+src="assets/accounts/account1.jpg"
+class="accountImage"
+>
+
+
+<div class="accountInfo">
+
+
+<h3>
+Premium Account
+</h3>
+
+
+<p>
+High Level • Rare Items
+</p>
+
+
+<div class="priceRow">
+
+<h2>
+$20
+</h2>
+
+<span>
+$35
+</span>
+
+</div>
+
+
+<button class="buyNow ripple">
+🛒 Buy Now
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="accountCard lift">
+
+
+<div class="status online">
+Available
+</div>
+
+
+<img 
+src="assets/accounts/account2.jpg"
+class="accountImage"
+>
+
+
+<div class="accountInfo">
+
+
+<h3>
+VIP Game Account
+</h3>
+
+
+<p>
+Premium Skin Collection
+</p>
+
+
+<div class="priceRow">
+
+<h2>
+$45
+</h2>
+
+<span>
+$60
+</span>
+
+</div>
+
+
+<button class="buyNow ripple">
+🛒 Buy Now
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+<!-- =========================
+BUY POPUP
+========================= -->
+
+<div id="buyPopup">
+
+
+<div class="popupCard">
+
+
+<h2>
+🛒 Buy Account
+</h2>
+
+
+
+<input 
+type="text"
+placeholder="Your Username / ID"
+>
+
+
+<select>
+
+<option>
+Select Game
+</option>
+
+<option>
+Roblox
+</option>
+
+<option>
+Free Fire
+</option>
+
+<option>
+Mobile Legends
+</option>
+
+</select>
+
+
+
+<textarea 
+placeholder="Your Message">
+</textarea>
+
+
+
+<button class="btnPremium">
+
+Continue
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- =========================
+BOTTOM NAVIGATION
+========================= -->
+
+
+<nav class="bottomNav">
+
+
+<button>
+
+🏠
+
+<span>
+Home
+</span>
+
+</button>
+
+
+
+<button>
+
+🎮
+
+<span>
+Games
+</span>
+
+</button>
+
+
+
+<button>
+
+📦
+
+<span>
+Orders
+</span>
+
+</button>
+
+
+
+<button>
+
+👤
+
+<span>
+Profile
+</span>
+
+</button>
+
+
+</nav>
+
+
+
+
+
+<!-- =========================
+FOOTER
+========================= -->
+
+
+<footer>
+
+
+<h3>
+JN STORE
+</h3>
+
+
+<p>
+Premium Game Account Marketplace
+</p>
+
+
+
+<div class="socials">
+
+
+<a href="#">
+Telegram
+</a>
+
+
+<a href="#">
+Facebook
+</a>
+
+
+<a href="#">
+Discord
+</a>
+
+
+</div>
+
+
+
+<p style="margin-top:20px">
+
+© 2026 JN STORE. All Rights Reserved.
+
+</p>
+
+
+</footer>
+
+
+
+
+
+</main>
+
+
+
+<!-- Scroll Top Button -->
+
+<button id="scrollTop">
+
+↑
+
+</button>
+
+
 
 <script src="app.js"></script>
 
+
 </body>
+
 </html>
