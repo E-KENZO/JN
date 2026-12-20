@@ -52,38 +52,60 @@ overlay.onclick = () => {
 
 
 // =======================
-// BUY POPUP
+// PURCHASE POPUP → TELEGRAM
 // =======================
-
-
 const buyButtons = document.querySelectorAll(".buyBtn, .buyNow");
-
 const buyPopup = document.getElementById("buyPopup");
+const purchaseImage = document.getElementById("purchaseImage");
+const purchaseName = document.getElementById("purchaseName");
+const purchasePrice = document.getElementById("purchasePrice");
+const purchaseNumber = document.getElementById("purchaseNumber");
+const continueTelegram = document.getElementById("continueTelegram");
+const closeBuyPopup = document.getElementById("closeBuyPopup");
+const TELEGRAM_USERNAME = "rbeab_serj";
+let selectedPurchase = null;
 
+function openPurchasePopup(button) {
+    const card = button.closest(".saleCard, .accountCard");
+    if (!card) return;
+    const name = card.querySelector("h3")?.textContent.trim() || "Game Account";
+    const priceNode = card.querySelector(".price, .priceRow h2");
+    const price = priceNode?.textContent.trim() || "Contact for price";
+    const imageNode = card.querySelector("img");
+    const image = imageNode?.getAttribute("src") || "";
+    const imageUrl = image ? new URL(image, window.location.href).href : "";
+    selectedPurchase = { name, price, imageUrl };
+    purchaseName.textContent = name;
+    purchasePrice.textContent = `តម្លៃ៖ ${price}`;
+    purchaseImage.src = imageUrl;
+    purchaseImage.alt = name;
+    purchaseImage.style.display = imageUrl ? "block" : "none";
+    purchaseNumber.textContent = `លេខរៀង៖ ${String([...buyButtons].indexOf(button) + 1).padStart(3, "0")}`;
+    buyPopup.classList.add("active");
+    buyPopup.setAttribute("aria-hidden", "false");
+}
 
-buyButtons.forEach(btn=>{
-
-    btn.onclick = ()=>{
-
-        buyPopup.classList.add("active");
-
-    }
-
+buyButtons.forEach(button => button.addEventListener("click", () => openPurchasePopup(button)));
+function closePurchasePopup() {
+    buyPopup.classList.remove("active");
+    buyPopup.setAttribute("aria-hidden", "true");
+}
+closeBuyPopup?.addEventListener("click", closePurchasePopup);
+buyPopup.addEventListener("click", event => {
+    if (event.target === buyPopup) closePurchasePopup();
+});
+continueTelegram?.addEventListener("click", () => {
+    if (!selectedPurchase) return;
+    const message = [
+        "សួស្តី ខ្ញុំចង់ទិញគណនីនេះ៖",
+        `គណនី៖ ${selectedPurchase.name}`,
+        `តម្លៃ៖ ${selectedPurchase.price}`,
+        `លេខរៀង៖ ${purchaseNumber.textContent.replace("លេខរៀង៖ ", "")}`,
+        selectedPurchase.imageUrl ? `រូបភាព៖ ${selectedPurchase.imageUrl}` : ""
+    ].filter(Boolean).join("\n");
+    window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
-
-
-// ចុចក្រៅ Popup បិទ
-
-buyPopup.onclick = (e)=>{
-
-    if(e.target === buyPopup){
-
-        buyPopup.classList.remove("active");
-
-    }
-
-};
 // =======================
 // BANNER AUTO SLIDER
 // =======================

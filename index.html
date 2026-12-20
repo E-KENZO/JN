@@ -496,65 +496,22 @@ $60
 BUY POPUP
 ========================= -->
 
-<div id="buyPopup">
-
-
-<div class="popupCard">
-
-
-<h2>
-🛒 Buy Account
-</h2>
-
-
-
-<input 
-type="text"
-placeholder="Your Username / ID"
->
-
-
-<select>
-
-<option>
-Select Game
-</option>
-
-<option>
-Roblox
-</option>
-
-<option>
-Free Fire
-</option>
-
-<option>
-Mobile Legends
-</option>
-
-</select>
-
-
-
-<textarea 
-placeholder="Your Message">
-</textarea>
-
-
-
-<button class="btnPremium">
-
-Continue
-
-</button>
-
-
+<div id="buyPopup" aria-hidden="true">
+  <div class="popupCard purchaseCard" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+    <button type="button" class="popupClose" id="closeBuyPopup" aria-label="Close">×</button>
+    <h2 id="purchaseTitle">🛒 បញ្ជាក់ការទិញ</h2>
+    <div class="purchaseProduct">
+      <img id="purchaseImage" src="" alt="រូបភាពគណនីដែលត្រូវទិញ">
+      <div class="purchaseDetails">
+        <h3 id="purchaseName">Account</h3>
+        <p id="purchasePrice">Price: —</p>
+        <span id="purchaseNumber"></span>
+      </div>
+    </div>
+    <p class="purchaseHint">ចុចប៊ូតុងខាងក្រោម ដើម្បីបន្តទៅកាន់ Telegram និងផ្ញើព័ត៌មានការទិញ។</p>
+    <button type="button" class="btnPremium" id="continueTelegram">បន្តទៅកាន់ទិញតាម Telegram</button>
+  </div>
 </div>
-
-
-</div>
-
-
 
 
 
