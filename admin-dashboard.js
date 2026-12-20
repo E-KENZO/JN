@@ -1,8 +1,8 @@
 (() => {
 const KEY='jn_storefront_settings_v1';
 const defaults={
- storeName:'JN STORE',searchText:'Search Account...',gamesTitle:'🎮 Popular Games',flashTitle:'🔥 Flash Sale',
- featuredTitle:'⭐ Featured Accounts',footerText:'Premium Game Account Marketplace',
+ storeName:'JN STORE',searchText:'Search Account...',gamesTitle:'Popular Games',flashTitle:'Flash Sale',
+ featuredTitle:'Featured Accounts',footerText:'Premium Game Account Marketplace',
  logo:'',banner:'',primaryColor:'#1683d8',backgroundColor:'#ffffff',telegram:'rbeab_serj',facebook:'',discord:'',
  games:[
  {name:'Roblox',image:'assets/games/roblox.jpg'},

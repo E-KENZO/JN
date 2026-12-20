@@ -11,7 +11,8 @@
 
 <link rel="stylesheet" href="styles.css">
 
-<script src="https://unpkg.com/lucide@latest"></script>\n</head>
+
+</head>
 
 
 <body>
@@ -52,9 +53,9 @@ placeholder="Search Account..."
 
 <button 
 class="btnPremium"
-id="menuBtn">
+id="menuBtn" aria-label="Open menu">
 
-☰
+<i data-lucide="menu" aria-hidden="true"></i>
 
 </button>
 
@@ -72,8 +73,8 @@ id="menuBtn">
 
 <h3>JN STORE</h3>
 
-<button id="closeMenu">
-✕
+<button id="closeMenu" aria-label="Close menu">
+<i data-lucide="x" aria-hidden="true"></i>
 </button>
 
 </div>
@@ -81,17 +82,17 @@ id="menuBtn">
 
 
 <a href="#">
-🎮 All Games
+<i data-lucide="gamepad-2" aria-hidden="true"></i> All Games
 </a>
 
 
 <a href="#">
-📦 Orders
+<i data-lucide="package" aria-hidden="true"></i> Orders
 </a>
 
 
 <a href="#">
-⚙️ Settings
+<i data-lucide="settings-2" aria-hidden="true"></i> Settings
 </a>
 
 
@@ -100,17 +101,17 @@ id="menuBtn">
 
 
 <a href="#">
-🔐 Login
+<i data-lucide="lock-keyhole" aria-hidden="true"></i> Login
 </a>
 
 
 <a href="#">
-🛠 Admin Panel
+<i data-lucide="shield-check" aria-hidden="true"></i> Admin Panel
 </a>
 
 
 <a href="#">
-💬 Support
+<i data-lucide="message-circle" aria-hidden="true"></i> Support
 </a>
 
 
@@ -122,314 +123,20 @@ id="menuBtn">
 
 
 <!-- MAIN CONTENT -->
+<main class="homeMain">
+  <section class="bannerSection">
+    <div class="bannerBox shine"><img id="mainBanner" src="assets/banner.png" alt="JN STORE Banner"></div>
+  </section>
+  <section class="popularGames">
+    <div class="sectionTitle"><h2><i data-lucide="gamepad-2" aria-hidden="true"></i> ជ្រើសរើសហ្គេម</h2></div>
+    <div class="gamesGrid">
+      <button type="button" class="gameCard zoom gameNavigate" data-game="Roblox"><img src="assets/games/roblox.jpg" alt="Roblox"><h3>Roblox</h3></button>
+      <button type="button" class="gameCard zoom gameNavigate" data-game="Free Fire"><img src="assets/games/freefire.jpg" alt="Free Fire"><h3>Free Fire</h3></button>
+      <button type="button" class="gameCard zoom gameNavigate" data-game="Mobile Legends"><img src="assets/games/mobilelegends.jpg" alt="Mobile Legends"><h3>Mobile Legends</h3></button>
+    </div>
+  </section>
+</main>
 
-<main>
-
-<!-- Banner -->
-
-<section class="bannerSection">
-
-<div class="bannerBox shine">
-
-<img 
-id="mainBanner"
-src="assets/banner.png"
-alt="JN STORE Banner"
->
-
-</div>
-
-
-</section>
-
-
-<!-- TOP GAME SHORTCUTS -->
-<section class="topGameSection" aria-label="Choose a game">
-  <div class="topGameHeading">🎮 ជ្រើសរើសហ្គេម</div>
-  <div class="topGameRow">
-    <button class="topGameChip" data-game="Roblox"><img src="assets/games/roblox.jpg" alt=""><span>Roblox</span></button>
-    <button class="topGameChip" data-game="Free Fire"><img src="assets/games/freefire.jpg" alt=""><span>Free Fire</span></button>
-    <button class="topGameChip" data-game="Mobile Legends"><img src="assets/games/mobilelegends.jpg" alt=""><span>Mobile Legends</span></button>
-  </div>
-</section>
-
-
-
-<!-- Section Title -->
-
-<section class="sectionTitle">
-
-<h2>
-🔥 Flash Sale
-</h2>
-
-
-</section>
-<!-- =========================
-FLASH SALE CARDS
-========================= -->
-
-<div class="flashGrid">
-
-
-<div class="saleCard lift shine">
-
-
-<div class="badge sale">
-SALE
-</div>
-
-
-<img 
-src="assets/games/roblox.jpg"
-class="saleImage"
-alt="Roblox">
-
-
-<h3>
-Roblox Account
-</h3>
-
-
-<p class="price">
-$25
-<span>
-$40
-</span>
-</p>
-
-
-<button class="buyBtn ripple">
-🛒 Buy Now
-</button>
-
-
-</div>
-
-
-
-
-<div class="saleCard lift shine">
-
-
-<div class="badge hot">
-HOT
-</div>
-
-
-<img 
-src="assets/games/freefire.jpg"
-class="saleImage"
-alt="Free Fire">
-
-
-<h3>
-Free Fire Account
-</h3>
-
-
-<p class="price">
-$18
-<span>
-$30
-</span>
-</p>
-
-
-<button class="buyBtn ripple">
-🛒 Buy Now
-</button>
-
-
-</div>
-
-
-
-
-
-<div class="saleCard lift shine">
-
-
-<div class="badge new">
-NEW
-</div>
-
-
-<img 
-src="assets/games/mobilelegends.jpg"
-class="saleImage"
-alt="Mobile Legends">
-
-
-<h3>
-Mobile Legends
-</h3>
-
-
-<p class="price">
-$35
-<span>
-$50
-</span>
-</p>
-
-
-<button class="buyBtn ripple">
-🛒 Buy Now
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-<!-- =========================
-POPULAR GAMES
-========================= -->
-<section class="popularGames">
-  <div class="sectionTitle"><h2>🎮 Popular Games</h2></div>
-  <div class="gamesGrid">
-    <button type="button" class="gameCard zoom gameNavigate" data-game="Roblox"><img src="assets/games/roblox.jpg" alt="Roblox"><h3>Roblox</h3></button>
-    <button type="button" class="gameCard zoom gameNavigate" data-game="Free Fire"><img src="assets/games/freefire.jpg" alt="Free Fire"><h3>Free Fire</h3></button>
-    <button type="button" class="gameCard zoom gameNavigate" data-game="Mobile Legends"><img src="assets/games/mobilelegends.jpg" alt="Mobile Legends"><h3>Mobile Legends</h3></button>
-  </div>
-</section>
-
-
-<!-- =========================
-FEATURED ACCOUNTS
-========================= -->
-
-
-<section class="featuredSection">
-
-
-<div class="sectionTitle">
-
-<h2>
-⭐ Featured Accounts
-</h2>
-
-</div>
-
-
-
-<div class="accountGrid">
-
-
-
-<div class="accountCard lift">
-
-
-<div class="status online">
-Available
-</div>
-
-
-<img 
-src="assets/accounts/account1.jpg"
-class="accountImage"
->
-
-
-<div class="accountInfo">
-
-
-<h3>
-Premium Account
-</h3>
-
-
-<p>
-High Level • Rare Items
-</p>
-
-
-<div class="priceRow">
-
-<h2>
-$20
-</h2>
-
-<span>
-$35
-</span>
-
-</div>
-
-
-<button class="buyNow ripple">
-🛒 Buy Now
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<div class="accountCard lift">
-
-
-<div class="status online">
-Available
-</div>
-
-
-<img 
-src="assets/accounts/account2.jpg"
-class="accountImage"
->
-
-
-<div class="accountInfo">
-
-
-<h3>
-VIP Game Account
-</h3>
-
-
-<p>
-Premium Skin Collection
-</p>
-
-
-<div class="priceRow">
-
-<h2>
-$45
-</h2>
-
-<span>
-$60
-</span>
-
-</div>
-
-
-<button class="buyNow ripple">
-🛒 Buy Now
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</section>
 <div id="gameLoading" class="gameLoading" aria-hidden="true">
   <div class="gameLoader"></div><p>កំពុងរៀបចំទំព័រហ្គេម...</p>
 </div>
@@ -441,7 +148,7 @@ BUY POPUP
 <div id="buyPopup" aria-hidden="true">
   <div class="popupCard purchaseCard" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
     <button type="button" class="popupClose" id="closeBuyPopup" aria-label="Close">×</button>
-    <h2 id="purchaseTitle">🛒 បញ្ជាក់ការទិញ</h2>
+    <h2 id="purchaseTitle"><i data-lucide="shopping-cart" aria-hidden="true"></i> បញ្ជាក់ការទិញ</h2>
     <div class="purchaseProduct">
       <img id="purchaseImage" src="" alt="រូបភាពគណនីដែលត្រូវទិញ">
       <div class="purchaseDetails">
@@ -467,7 +174,7 @@ BOTTOM NAVIGATION
 
 <button>
 
-🏠
+<i data-lucide="house" aria-hidden="true"></i>
 
 <span>
 Home
@@ -479,7 +186,7 @@ Home
 
 <button>
 
-🎮
+<i data-lucide="gamepad-2" aria-hidden="true"></i>
 
 <span>
 Games
@@ -491,7 +198,7 @@ Games
 
 <button>
 
-📦
+<i data-lucide="package" aria-hidden="true"></i>
 
 <span>
 Orders
@@ -503,7 +210,7 @@ Orders
 
 <button>
 
-👤
+<i data-lucide="user-round" aria-hidden="true"></i>
 
 <span>
 Profile
@@ -578,15 +285,12 @@ Discord
 
 <!-- Scroll Top Button -->
 
-<button id="scrollTop">
-
-↑
-
-</button>
+<button id="scrollTop" aria-label="Scroll to top"><i data-lucide="arrow-up" aria-hidden="true"></i></button>
 
 
 
-<script src="app.js"></script>\n<script>if(window.lucide)lucide.createIcons();</script>
+<script src="app.js"></script>
+<script src="lucide-local.js"></script>
 
 
 </body>

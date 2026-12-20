@@ -379,7 +379,7 @@ adminBtn.onclick = ()=>{
     }else{
 
 
-        showToast("🔐 Please Login as Admin First");
+        showToast("Please Login as Admin First");
 
 
     }
@@ -423,13 +423,13 @@ loginBtn.onclick = ()=>{
         );
 
 
-        showToast("✅ Admin Login Success");
+        showToast("Admin Login Success");
 
 
     }else{
 
 
-        showToast("❌ Login Failed");
+        showToast("Login Failed");
 
 
     }
@@ -513,7 +513,7 @@ btn.addEventListener("click",()=>{
     || btn.classList.contains("buyNow")){
 
 
-        showToast("🛒 Opening Purchase...");
+        showToast("Opening Purchase...");
 
 
     }

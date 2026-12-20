@@ -18,3 +18,4 @@ Important limitations:
 5. Existing game/account data and original asset references are retained; missing image assets need to be supplied in the project assets folder.
 
 Deploy both storefront and admin files in the same site folder. Customers should use index.html; the owner opens admin.html.
+\nHomepage is intentionally limited to the banner and game cards. Account listings are not shown on the homepage. The game detail page currently shows an empty state until per-game inventory management and a shared backend are connected.\n

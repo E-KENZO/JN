@@ -2706,3 +2706,45 @@ body::after{
 .gameLoading p{margin-top:18px;font-weight:750}
 @keyframes jnSpin{to{transform:rotate(360deg)}}
 @media(max-width:520px){.topGameSection{padding:12px 12px 5px}.topGameRow{gap:7px}.topGameChip{flex-direction:column;gap:5px;padding:8px 3px;border-radius:13px}.topGameChip img{width:39px;height:39px}.gamesGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}.gameCard{border-radius:15px}.gameCard img{height:115px}.gameCard h3{font-size:12px;padding:9px 3px}}
+
+
+/* FINAL FIX: remove the dark strip/shadow seen at the bottom while scrolling */
+html, body {
+  background-color: #ffffff;
+  overscroll-behavior-y: none;
+}
+body {
+  min-height: 100%;
+  padding-bottom: 76px !important;
+}
+body::before, body::after {
+  box-shadow: none !important;
+  filter: none !important;
+}
+.bottomNav {
+  background: #ffffff !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border-top: 1px solid rgba(22,131,216,.10);
+  bottom: 0 !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean homepage: banner and game choices only */
+.homeMain{max-width:1180px;margin:0 auto;padding-bottom:90px}
+.homeMain .bannerSection{margin-bottom:22px}
+.homeMain .popularGames{padding:0 14px 30px}
+.homeMain .gamesGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.homeMain .gameCard{cursor:pointer;overflow:hidden}
+.homeMain .gameCard img{width:100%;object-fit:cover}
+@media(max-width:560px){.homeMain .gamesGrid{gap:8px}.homeMain .gameCard h3{font-size:12px}}
+
+/* Consistent locally-rendered Lucide SVG icon styling */
+.lucide-icon{display:inline-block;width:20px;height:20px;flex:0 0 20px;vertical-align:-4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rightMenu a .lucide-icon{margin-right:10px;width:19px;height:19px;flex-basis:19px}
+#menuBtn .lucide-icon,#closeMenu .lucide-icon{width:23px;height:23px;flex-basis:23px;vertical-align:middle}
+.bottomNav button .lucide-icon{width:23px;height:23px;flex-basis:23px;vertical-align:middle}
+.purchaseCard h2 .lucide-icon{margin-right:7px}
+.adNav .lucide-icon{width:19px;height:19px;flex-basis:19px}
+.adPanel h2 .lucide-icon{margin-right:6px;vertical-align:-4px}
+.adBtn .lucide-icon{width:17px;height:17px;flex-basis:17px}
