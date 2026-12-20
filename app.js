@@ -62,7 +62,7 @@ const purchasePrice = document.getElementById("purchasePrice");
 const purchaseNumber = document.getElementById("purchaseNumber");
 const continueTelegram = document.getElementById("continueTelegram");
 const closeBuyPopup = document.getElementById("closeBuyPopup");
-const TELEGRAM_USERNAME = "rbeab_serj";
+const TELEGRAM_USERNAME = window.JN_TELEGRAM_USERNAME || "rbeab_serj";
 let selectedPurchase = null;
 
 function openPurchasePopup(button) {
@@ -523,3 +523,42 @@ btn.addEventListener("click",()=>{
 
 
 });
+
+
+// GAME CARD NAVIGATION: brief spinner, then open the selected game's account page.
+document.querySelectorAll(".gameNavigate, .topGameChip").forEach(card => {
+  card.addEventListener("click", () => {
+    const game = card.dataset.game || "Game";
+    const loading = document.getElementById("gameLoading");
+    if (loading) { loading.classList.add("active"); loading.setAttribute("aria-hidden", "false"); }
+    window.setTimeout(() => { window.location.href = "game.html?game=" + encodeURIComponent(game); }, 750);
+  });
+});
+
+
+// Storefront customizer: settings saved from the separate admin.html dashboard.
+(() => {
+  const settings = JSON.parse(localStorage.getItem('jn_storefront_settings_v1') || 'null');
+  if (!settings) return;
+  const text = (selector, value) => { const el=document.querySelector(selector); if(el && value) el.textContent=value; };
+  if(settings.storeName) document.querySelectorAll('.logo span, footer h3, .menuHeader h3').forEach(el=>el.textContent=settings.storeName);
+  if(settings.searchText){const el=document.querySelector('.searchSection input');if(el)el.placeholder=settings.searchText;}
+  text('.sectionTitle h2', settings.flashTitle);
+  const titles=[...document.querySelectorAll('.sectionTitle h2')];
+  if(settings.gamesTitle && titles[1]) titles[1].textContent=settings.gamesTitle;
+  if(settings.featuredTitle && titles[2]) titles[2].textContent=settings.featuredTitle;
+  text('footer p',settings.footerText);
+  if(settings.logo) document.querySelectorAll('.logo img').forEach(el=>el.src=settings.logo);
+  if(settings.banner){const el=document.getElementById('mainBanner');if(el)el.src=settings.banner;}
+  if(settings.primaryColor) document.documentElement.style.setProperty('--primary-color',settings.primaryColor);
+  if(settings.backgroundColor) document.body.style.backgroundColor=settings.backgroundColor;
+  if(settings.telegram) window.JN_TELEGRAM_USERNAME=settings.telegram.replace(/^@/,'');
+  if(Array.isArray(settings.games)){
+    document.querySelectorAll('.topGameChip,.gameNavigate').forEach((el,i)=>{
+      const g=settings.games.find(x=>x.name===el.dataset.game)||settings.games[i%settings.games.length];
+      if(!g)return;el.dataset.game=g.name;
+      const img=el.querySelector('img');if(img&&g.image)img.src=g.image;
+      const label=el.querySelector('span,h3');if(label)label.textContent=g.name;
+    });
+  }
+})();

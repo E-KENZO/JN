@@ -2688,3 +2688,21 @@ body::after{
 #continueTelegram { min-height: 56px; box-shadow: 0 8px 22px rgba(22,131,216,.22); }
 #continueTelegram:active { transform: scale(.98); }
 @media (max-width: 480px) { .purchaseCard { padding: 24px 18px; } .purchaseProduct img { width: 78px; height: 78px; } }
+
+
+/* ===== Game navigation layout ===== */
+.topGameSection{padding:16px 18px 8px;max-width:1200px;margin:0 auto}
+.topGameHeading{font-size:17px;font-weight:800;margin:0 0 12px;color:#1683d8}
+.topGameRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.topGameChip{border:1px solid rgba(22,131,216,.13);background:#fff;border-radius:17px;padding:9px 7px;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;box-shadow:0 7px 20px rgba(0,0,0,.06);cursor:pointer;font:inherit;font-weight:750;color:#1683d8;transition:transform .22s,box-shadow .22s}
+.topGameChip:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(22,131,216,.16)}
+.topGameChip img{width:34px;height:34px;object-fit:cover;border-radius:10px}
+.topGameChip span{font-size:clamp(11px,2.5vw,15px);white-space:nowrap}
+.gameCard{display:block;width:100%;padding:0;border:0;text-align:inherit;font:inherit}
+.gameCard:focus-visible,.topGameChip:focus-visible{outline:3px solid #1683d8;outline-offset:3px}
+.gameLoading{position:fixed;inset:0;z-index:9999;background:rgba(8,17,32,.72);backdrop-filter:blur(7px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;opacity:0;visibility:hidden;transition:opacity .2s}
+.gameLoading.active{opacity:1;visibility:visible}
+.gameLoader{width:54px;height:54px;border:5px solid rgba(255,255,255,.25);border-top-color:#54bdff;border-radius:50%;animation:jnSpin .75s linear infinite}
+.gameLoading p{margin-top:18px;font-weight:750}
+@keyframes jnSpin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.topGameSection{padding:12px 12px 5px}.topGameRow{gap:7px}.topGameChip{flex-direction:column;gap:5px;padding:8px 3px;border-radius:13px}.topGameChip img{width:39px;height:39px}.gamesGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}.gameCard{border-radius:15px}.gameCard img{height:115px}.gameCard h3{font-size:12px;padding:9px 3px}}

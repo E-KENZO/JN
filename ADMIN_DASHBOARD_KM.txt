@@ -1,0 +1,20 @@
+JN STORE — Admin Dashboard
+
+Admin URL: /admin.html
+Customer storefront URL: /index.html
+
+This version includes a separate dashboard with built-in Lucide icon names and controls for:
+- Logo and banner image upload / URL
+- Game names and game tile images
+- Store name, search placeholder, section headings and footer description
+- Primary/background colors
+- Telegram, Facebook and Discord links
+
+Important limitations:
+1. Settings are currently stored in the current browser's localStorage. They will affect the storefront only in the same browser/device. They do NOT sync to customers' devices.
+2. Image uploads are stored as browser data URLs and may exceed localStorage limits for large images. Prefer compressed images.
+3. The dashboard is NOT secured by server-side authentication yet. Do not publish admin.html publicly as a secure private admin system. A real deployment needs Supabase Auth + an admin allowlist/RLS policies and a database/storage-backed settings API.
+4. Lucide icons are loaded from unpkg CDN and therefore need internet access. If offline operation is required, download/vendor Lucide locally before deployment.
+5. Existing game/account data and original asset references are retained; missing image assets need to be supplied in the project assets folder.
+
+Deploy both storefront and admin files in the same site folder. Customers should use index.html; the owner opens admin.html.

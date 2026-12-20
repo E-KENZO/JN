@@ -11,7 +11,7 @@
 
 <link rel="stylesheet" href="styles.css">
 
-</head>
+<script src="https://unpkg.com/lucide@latest"></script>\n</head>
 
 
 <body>
@@ -125,8 +125,6 @@ id="menuBtn">
 
 <main>
 
-
-
 <!-- Banner -->
 
 <section class="bannerSection">
@@ -142,6 +140,17 @@ alt="JN STORE Banner"
 </div>
 
 
+</section>
+
+
+<!-- TOP GAME SHORTCUTS -->
+<section class="topGameSection" aria-label="Choose a game">
+  <div class="topGameHeading">🎮 ជ្រើសរើសហ្គេម</div>
+  <div class="topGameRow">
+    <button class="topGameChip" data-game="Roblox"><img src="assets/games/roblox.jpg" alt=""><span>Roblox</span></button>
+    <button class="topGameChip" data-game="Free Fire"><img src="assets/games/freefire.jpg" alt=""><span>Free Fire</span></button>
+    <button class="topGameChip" data-game="Mobile Legends"><img src="assets/games/mobilelegends.jpg" alt=""><span>Mobile Legends</span></button>
+  </div>
 </section>
 
 
@@ -280,85 +289,14 @@ $50
 <!-- =========================
 POPULAR GAMES
 ========================= -->
-
-
 <section class="popularGames">
-
-
-<div class="sectionTitle">
-
-<h2>
-🎮 Popular Games
-</h2>
-
-</div>
-
-
-
-<div class="gamesGrid">
-
-
-
-<div class="gameCard zoom">
-
-
-<img 
-src="assets/games/roblox.jpg"
-alt="Roblox">
-
-
-<h3>
-Roblox
-</h3>
-
-
-</div>
-
-
-
-
-<div class="gameCard zoom">
-
-
-<img 
-src="assets/games/freefire.jpg"
-alt="Free Fire">
-
-
-<h3>
-Free Fire
-</h3>
-
-
-</div>
-
-
-
-
-<div class="gameCard zoom">
-
-
-<img 
-src="assets/games/mobilelegends.jpg"
-alt="Mobile Legends">
-
-
-<h3>
-Mobile Legends
-</h3>
-
-
-</div>
-
-
-
-</div>
-
-
+  <div class="sectionTitle"><h2>🎮 Popular Games</h2></div>
+  <div class="gamesGrid">
+    <button type="button" class="gameCard zoom gameNavigate" data-game="Roblox"><img src="assets/games/roblox.jpg" alt="Roblox"><h3>Roblox</h3></button>
+    <button type="button" class="gameCard zoom gameNavigate" data-game="Free Fire"><img src="assets/games/freefire.jpg" alt="Free Fire"><h3>Free Fire</h3></button>
+    <button type="button" class="gameCard zoom gameNavigate" data-game="Mobile Legends"><img src="assets/games/mobilelegends.jpg" alt="Mobile Legends"><h3>Mobile Legends</h3></button>
+  </div>
 </section>
-
-
-
 
 
 <!-- =========================
@@ -492,6 +430,10 @@ $60
 
 
 </section>
+<div id="gameLoading" class="gameLoading" aria-hidden="true">
+  <div class="gameLoader"></div><p>កំពុងរៀបចំទំព័រហ្គេម...</p>
+</div>
+
 <!-- =========================
 BUY POPUP
 ========================= -->
@@ -644,7 +586,7 @@ Discord
 
 
 
-<script src="app.js"></script>
+<script src="app.js"></script>\n<script>if(window.lucide)lucide.createIcons();</script>
 
 
 </body>
