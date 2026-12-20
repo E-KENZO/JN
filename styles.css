@@ -2644,3 +2644,31 @@ color:white;
 font-size:25px;
 
 }
+/* REMOVE BOTTOM DARK OVERLAY */
+
+html, body{
+    overflow-x:hidden;
+}
+
+
+body::after{
+    display:none !important;
+}
+
+
+.bottomNav{
+    position:fixed !important;
+    bottom:0 !important;
+    left:0 !important;
+    width:100% !important;
+    height:70px !important;
+    background:#fff !important;
+    opacity:1 !important;
+    filter:none !important;
+    box-shadow:0 -2px 10px rgba(0,0,0,.08) !important;
+}
+
+
+#overlay{
+    display:none;
+}
