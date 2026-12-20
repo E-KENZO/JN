@@ -2454,3 +2454,82 @@ padding:20px;
 }
 
 }
+/* ===== FIX MOBILE LAYOUT ===== */
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.header .searchSection{
+    flex:1;
+    margin:0;
+    padding:0 10px;
+}
+
+.header .searchSection input{
+    width:100%;
+    height:50px;
+}
+
+
+#rightMenu{
+    z-index:99999;
+}
+
+
+#overlay{
+    z-index:99998;
+}
+
+
+.bottomNav{
+
+    bottom:20px;
+
+    background:rgba(255,255,255,.95);
+
+    color:#1683d8;
+
+    height:65px;
+
+}
+
+
+body{
+
+    padding-bottom:120px;
+
+}
+
+
+@media(max-width:600px){
+
+.logo span{
+    font-size:18px;
+}
+
+.header{
+
+    height:70px;
+
+}
+
+.header .btnPremium{
+
+    width:50px;
+    height:50px;
+
+    padding:0;
+
+}
+
+.searchSection input{
+
+    font-size:14px;
+
+}
+
+}
